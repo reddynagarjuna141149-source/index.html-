@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0f766e, #164e63);
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.login-box h1 {
+    color: #0f766e;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.auth-tabs button {
+    flex: 1;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.login-box label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    margin: 7px 0;
+}
+
+#authButton {
+    width: 100%;
+    margin: 15px 0;
+}
+
+#authMessage {
+    overflow-wrap: anywhere;
+}
+
+.topbar {
+    background: #0f766e;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar h1 {
+    margin: 0;
+}
+
+.topbar p {
+    margin-bottom: 5px;
+}
+
+.navigation {
+    background: white;
+    padding: 12px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    padding: 11px 16px;
+    margin: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #115e59;
+}
+
+.logout-btn {
+    background: #b91c1c;
+}
+
+.secondary-btn {
+    background: #475569;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 8px 4px;
+    max-width: 100%;
+}
+
+.page-section {
+    padding: 25px 5%;
+}
+
+.page-section h2 {
+    color: #0f766e;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0001;
+    border-left: 5px solid #0f766e;
+}
+
+.card h3 {
+    color: #475569;
+    font-size: 15px;
+}
+
+.card h1 {
+    color: #0f766e;
+    margin-bottom: 0;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #ccfbf1;
+    color: #134e4a;
+}
+
+.billing-box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.billing-box input,
+.billing-box select {
+    width: 100%;
+    margin: 5px 0 15px;
+}
+
+.bill-total {
+    color: #0f766e;
+}
+
+.alert-item {
+    background: white;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border-left: 5px solid #dc2626;
+}
+
+.success-text {
+    color: green;
+}
+
+.error-text {
+    color: red;
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .navigation button {
+        flex: 1 1 40%;
+    }
+
+    .page-section {
+        padding: 18px 12px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #billingSection,
+    #billingSection * {
+        visibility: visible;
+    }
+
+    #billingSection {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    #billingSection button,
+    #billingSection input,
+    #billingSection select,
+    #billingSection label {
+        display: none !important;
+    }
+
+    #billingSection table {
+        min-width: 0;
+    }
+}

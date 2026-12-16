@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIGN UP / SIGN IN -->
+    <section id="loginPage" class="login-page">
+        <div class="login-box">
+            <h1>💊 MediStock</h1>
+            <h2 id="authTitle">Create Account</h2>
+
+            <div class="auth-tabs">
+                <button onclick="showAuth('signup')">Sign Up</button>
+                <button onclick="showAuth('signin')">Sign In</button>
+            </div>
+
+            <form id="authForm">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password (minimum 6 characters)"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="authButton">Sign Up</button>
+            </form>
+
+            <p id="authMessage"></p>
+        </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <main id="app" hidden>
+
+        <header class="topbar">
+            <div>
+                <h1>💊 MediStock</h1>
+                <p>Medical Store Management System</p>
+                <small id="loggedInEmail"></small>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <nav class="navigation">
+            <button onclick="showSection('dashboardSection')">Dashboard</button>
+            <button onclick="showSection('medicinesSection')">Medicines</button>
+            <button onclick="showSection('billingSection')">Billing</button>
+            <button onclick="showSection('alertsSection')">Expiry Alerts</button>
+        </nav>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="page-section">
+            <h2>Dashboard</h2>
+
+            <div class="dashboard">
+                <div class="card">
+                    <h3>Total Medicines</h3>
+                    <h1 id="totalMedicines">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Total Stock</h3>
+                    <h1 id="totalStock">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Expired Medicines</h3>
+                    <h1 id="expiredMedicines">0</h1>
+                </div>
+
+                <div class="card">
+                    <h3>Low Stock Items</h3>
+                    <h1 id="lowStockCount">0</h1>
+                </div>
+            </div>
+
+            <h2>Low Stock Medicines</h2>
+            <div id="lowStockList"></div>
+
+            <h2>Expiry Notifications</h2>
+            <div id="expirySummary"></div>
+        </section>
+
+        <!-- MEDICINES -->
+        <section id="medicinesSection" class="page-section" hidden>
+            <h2>Medicine Management</h2>
+
+            <button onclick="addMedicine()">+ Add Medicine</button>
+
+            <input
+                type="text"
+                id="searchMedicine"
+                placeholder="Search medicine..."
+                oninput="displayMedicines()"
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Stock Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BILLING -->
+        <section id="billingSection" class="page-section" hidden>
+            <h2>Customer Billing</h2>
+
+            <div class="billing-box">
+                <label>Customer Name</label>
+                <input id="customerName" type="text" placeholder="Customer name">
+
+                <label>Select Medicine</label>
+                <select id="billMedicine"></select>
+
+                <label>Quantity</label>
+                <input id="billQuantity" type="number" min="1" value="1">
+
+                <button onclick="addToBill()">Add To Bill</button>
+            </div>
+
+            <h3>Bill Items</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billList"></tbody>
+                </table>
+            </div>
+
+            <h2 class="bill-total">
+                Grand Total: ₹<span id="grandTotal">0.00</span>
+            </h2>
+
+            <button onclick="checkout()">Complete Sale</button>
+            <button class="secondary-btn" onclick="printBill()">Print Bill</button>
+            <button class="secondary-btn" onclick="newBill()">New Bill</button>
+        </section>
+
+        <!-- EXPIRY ALERTS -->
+        <section id="alertsSection" class="page-section" hidden>
+            <h2>Expiry Alerts</h2>
+            <p>Expired medicines and medicines expiring within 30 days.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expiryList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
